@@ -1,29 +1,19 @@
 import 'package:image_picker/image_picker.dart';
 
-
+/// Akses kamera dan galeri dengan kompresi gambar.
 class KameraService {
   final ImagePicker _picker = ImagePicker();
 
-    static const double _lebarMaksimum = 1600;
-    static const int _kualitasGambar = 85;
+  Future<String?> ambilDariKamera() => _ambil(ImageSource.camera);
 
-    /// Mengambil foto baru dari kamera perangkat.
-    Future<String?> ambilDariKamera() async {
-      final XFile? hasil = await _picker.pickImage(
-        source: ImageSource.camera,
-        maxWidth: _lebarMaksimum,
-        imageQuality: _kualitasGambar,
-      );
-      return hasil?.path;
-    }
+  Future<String?> pilihDariGaleri() => _ambil(ImageSource.gallery);
 
-    /// Memilih foto yang sudah ada dari galeri perangkat.
-    Future<String?> pilihDariGaleri() async {
-      final XFile? hasil = await _picker.pickImage(
-        source: ImageSource.gallery,
-        maxWidth: _lebarMaksimum,
-        imageQuality: _kualitasGambar,
-      );
-      return hasil?.path;
-    }
+  Future<String?> _ambil(ImageSource sumber) async {
+    final hasil = await _picker.pickImage(
+      source: sumber,
+      maxWidth: 1600,
+      imageQuality: 85,
+    );
+    return hasil?.path;
+  }
 }
