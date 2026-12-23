@@ -1,10 +1,6 @@
 import 'package:image_picker/image_picker.dart';
 
-/// Service akses kamera dan galeri perangkat.
-///
-/// Hasil tangkapan dikompresi dengan [maxWidth] dan [imageQuality]
-/// agar berkas foto tidak terlalu besar. Method mengembalikan
-/// path berkas foto, atau null apabila pengguna membatalkan.
+
 class KameraService {
   final ImagePicker _picker = ImagePicker();
 
